@@ -17,3 +17,9 @@ its data only because the ROM loads slowly; the C version does not need that), f
 3. **The final's code differences** in the stage's loop (to be measured: `SSTrack_Draw`, `SSObjectsManager`, the START banner and the ring requirement text, the checkpoint gates, the 2P flow), one at a time with tests.
 4. **Versus**: the tie breakers' stages 4 to 6 with the 2P palettes; the remake's A to D page.
 5. **Play test** (the user's, later).
+
+## Stage 2 and the emerald (2026-11-29)
+
+* **Results screen (done):** object $6F ported (`SpecialResults.c`, mapping `SSFinalResultsCard`), viewer `SONIC2_SS_RESULTS`.
+* **The emerald ($59):** the final's art ("Emerald from special stage.nem") decodes byte-identical to the art the port already loads, so only the palette changed: `EmeraldColours` reads the final's `SS Emerald.bin` (three words a stage, line 4 colours 11-13, loc_35F76) instead of Beta 4's table. `SSFinalEmeralds` (art) therefore stays unused.
+* **Next:** measure the final's stage loop against Beta 4's (SSTrack_Draw, SSObjectsManager, START banner, checkpoint text, 2P flow), then the versus tie breakers.
