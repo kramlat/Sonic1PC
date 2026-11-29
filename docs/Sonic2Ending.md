@@ -28,3 +28,9 @@ The music ids `mus_Credits` ($9E) and the ending's `MusID_Ending` ($95) must be 
 Shared with Sky Chase: the ending's clouds object (`CB`) is also used in SCZ (the user, 2026-11-28): build it once, and compare it with the port's Wing Fortress clouds (`Obj_SFZClouds`, `$B3`).
 
 Open questions for the user: whether the Tails-alone and Super Sonic runs are wanted exactly as the final has them (they are in the final), and whether the credits keep the final's text or the user's own.
+
+## Super Sonic: the end-of-act bug and its fix (user's design)
+
+The bug (present in the final game, the betas and the Simon Wai prototype): transforming right as the act ends (after the signpost or the egg prison) makes the end-of-act code detransform Sonic at once, and he is left walking in mid-air with no control.
+
+Fix, a deviation in normal play: Sonic 3's double jump transforms him, and the double-jump flag is **disabled completely** (not just ignored) the moment Sonic enters the end zone, be it the egg prison or the signpost. Nothing can then transform at the end, so nothing needs to detransform. The ending's own Super Sonic route (seven emeralds) is as the game has it.
