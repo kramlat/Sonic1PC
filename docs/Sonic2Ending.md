@@ -33,4 +33,4 @@ Open questions for the user: whether the Tails-alone and Super Sonic runs are wa
 
 The bug (present in the final game, the betas and the Simon Wai prototype): transforming right as the act ends (after the signpost or the egg prison) makes the end-of-act code detransform Sonic at once, and he is left walking in mid-air with no control.
 
-Fix, a deviation in normal play: Sonic 3's double jump transforms him, and the double-jump flag is **disabled completely** (not just ignored) the moment Sonic enters the end zone, be it the egg prison or the signpost. Nothing can then transform at the end, so nothing needs to detransform. The ending's own Super Sonic route (seven emeralds) is as the game has it.
+Fix (the way Sonic 3 & Knuckles does it), a deviation in normal play: Sonic 3's double jump transforms him, and the double-jump flag is **disabled completely** (not just ignored) the moment Sonic enters the end zone, be it the egg prison or the signpost. Nothing can then transform at the end, so nothing needs to detransform. The ending's own Super Sonic route (seven emeralds) is as the game has it.
