@@ -37,3 +37,7 @@ The loop's structure (SpecialStage, s2.asm 6537) matches Beta 4's. The differenc
 
 * `$FC` in the object list now starts the RINGS TO GO count (the final's Obj5A with the no-checkpoint flag); Beta 4's edge-colour flash (`PaletteFlash`) is gone, the final has none. The count (`Obj_SS4RingsToGo`): digits at x $5A/$52/$4A, "RING" at $68.., S at $88 (hidden and the rest 8 left when 1 or 0 left), "TO GO!" at $98..; flashes 6 frames in 8; stays 12 frames at zero; hidden while a checkpoint's or the emerald's words are up (`msg_hidden`), not in versus. Seen in play: "18 RINGS TO GO!".
 * Not yet: the rainbow arc's exact positions/frames vs the port's gate arch, the checkpoint's `SS_NoCheckpoint`/straight-track rule, 2P flow.
+
+## Stage 3d (2026-11-29): checkpoint timing
+
+The gate's arch (9 rows, frames 0,1,1,1,2,4,6,8,9) is identical to the final's `Obj5A_Rainbow_Positions`. Timings changed to the final's: hand, wings and words stay $46 frames (Beta 4: $3C); a passed gate's "GET n RINGS" follows after $46; a failed early gate ends the stage $46+$30 frames after the hand appears. Still open: the straight-track-only rule for the rainbow, the 2P flow (ring buffer, MOST RINGS WINS, act 3).
