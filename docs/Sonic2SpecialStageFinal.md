@@ -23,3 +23,12 @@ its data only because the ROM loads slowly; the C version does not need that), f
 * **Results screen (done):** object $6F ported (`SpecialResults.c`, mapping `SSFinalResultsCard`), viewer `SONIC2_SS_RESULTS`.
 * **The emerald ($59):** the final's art ("Emerald from special stage.nem") decodes byte-identical to the art the port already loads, so only the palette changed: `EmeraldColours` reads the final's `SS Emerald.bin` (three words a stage, line 4 colours 11-13, loc_35F76) instead of Beta 4's table. `SSFinalEmeralds` (art) therefore stays unused.
 * **Next:** measure the final's stage loop against Beta 4's (SSTrack_Draw, SSObjectsManager, START banner, checkpoint text, 2P flow), then the versus tie breakers.
+
+## Stage 3 measured (2026-11-29): what differs in the stage loop
+
+The loop's structure (SpecialStage, s2.asm 6537) matches Beta 4's. The differences are in the objects and the palette cycle:
+
+* **Done:** PalCycle_SS star twinkle (line 0 colours 14/15, every 4th frame, 8 greys, second star starts at 4).
+* **Checkpoint system (not done, the big one):** the final's list markers are $FF end, $FE checkpoint message, $FD emerald (message in 2P), $FC checkpoint without ring check (`SS_NoCheckpoint_flag`). Beta 4's port treats $FC as the edge-colour flash (PaletteFlash, colour 7 of line 3): the final has no such flash. The final's checkpoint is Obj5A: on a straight track a rainbow arc of 7 sprites (`Obj5A_Rainbow_Positions`, frames 0,1,1,1,2,4,6,8,9) with palette cycling of the track's three lights (`SSRainbowPaletteColors`), then the winged hand (frames $14 wings, $15 hand, thumb down on fail) and the words GET / RINGS / COOL! / NOT / ENOUGH (text flies out via CalcAngle), `SS_Check_Rings_flag` ends the stage after $30 frames and a fade. The port's gate/emblem ($5A, Obj_SS4Emblem) is Beta 4's.
+* **RINGS TO GO counter (not done):** Obj5A_CreateRingsToGoText: "RING S TO GO" sprites with a BCD count (1 to 3 digits), flashing 6/8 frames, hidden after 12 frames of zero, shifted 8 px left under 2.
+* **2P flow:** `SS2p_RingBuffer`, per-act ring reset (`Obj5A_VSReset`), "MOST RINGS WINS", TIE, act 3 handing over to the results: next stage.
