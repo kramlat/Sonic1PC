@@ -51,3 +51,10 @@ The gate's arch (9 rows, frames 0,1,1,1,2,4,6,8,9) is identical to the final's `
 ## Stage 4a (2026-12-01): the versus round words
 
 The round's result words follow the final: Sonic's round $C, the other's $E, a draw $10 (the port's `VersusSentence` already had the final's numbering). New: where the name is Tails (`!options_miles_swap`, the same switch the results screen uses) the other's round reads "TAILS WINS!" (the final's $14, `byte_35CDB`); the prototype name keeps "MILES WINS!". Still to compare: the final's per-act ring buffer (`SS2p_RingBuffer`, `Obj5A_VSReset`), the score bytes (`SS_2P_BCD_Score`: +$10 Sonic, +1 the other, tie +$11 less $10), act 3 handing over to the versus results, and the A-D tie-breaker page.
+
+## Stage 4b (2026-12-01): the versus round's words and end, as the final has them
+
+* After a round that is not the last, the words that say what the next one asks are the final's `$A` (MOST RINGS WINS: `Obj5A_Handshake` and `Obj5A_MostRingsWin`), where Beta 4 had `$12` (WIN TWICE WIN ALL!, which the final never prints).
+* A draw's TIE! words stay $46 frames, then the next round's words, or after the third round the stage ends with no music fade.
+* After the third round that has a winner the music fades and the stage ends $30 frames after the hand has gone; an early gate's fail in the ordinary stage fades the music $30 frames before the end too.
+* Still to compare: the results page the stage leads to (`SS2p_RingBuffer` and the score bytes against the port's `VersusFlow`), the stages 4-6 with the 2P palettes, the A-D tie-breaker page.
