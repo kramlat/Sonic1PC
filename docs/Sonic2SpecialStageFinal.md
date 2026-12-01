@@ -47,3 +47,7 @@ The gate's arch (9 rows, frames 0,1,1,1,2,4,6,8,9) is identical to the final's `
 * **START banner (Obj5F):** the port's `Obj_SS4Start` already matches the final's: starts at (128,-64), falls at $100, stops at y $48, waits $F frames, scatters the seven pieces at speed 8, $1E frames later the stage starts and "GET n RINGS" appears (versus: the two phrases).
 * **Rainbow on straight tracks only:** the final's Obj5A_Init waits until the track mapping is a straight one; the port's gate starts when the segment of place $14 has gone (`loc_319DC`), the same intent by Beta 4's mechanism. Kept.
 * **Left for stage 4:** the versus flow against the final's (`SS2p_RingBuffer`, act 3, MOST RINGS WINS, TIE, stages 4-6 with the 2P palettes) and the remake's A-D tie-breaker page. Stage 5 is the user's play test.
+
+## Stage 4a (2026-12-01): the versus round words
+
+The round's result words follow the final: Sonic's round $C, the other's $E, a draw $10 (the port's `VersusSentence` already had the final's numbering). New: where the name is Tails (`!options_miles_swap`, the same switch the results screen uses) the other's round reads "TAILS WINS!" (the final's $14, `byte_35CDB`); the prototype name keeps "MILES WINS!". Still to compare: the final's per-act ring buffer (`SS2p_RingBuffer`, `Obj5A_VSReset`), the score bytes (`SS_2P_BCD_Score`: +$10 Sonic, +1 the other, tie +$11 less $10), act 3 handing over to the versus results, and the A-D tie-breaker page.
